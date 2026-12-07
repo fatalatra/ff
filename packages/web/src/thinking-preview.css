@@ -1,0 +1,79 @@
+.ff-thinking-preview {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  flex: 1;
+  gap: 8px;
+  color: var(--cc-text-muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.ff-thinking-preview-label {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  color: var(--cc-text-soft);
+  font-weight: 500;
+  background-image: linear-gradient(105deg, currentColor 0%, currentColor 40%, var(--cc-text-faint) 50%, currentColor 60%, currentColor 100%);
+  background-size: 240% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ff-thinking-shimmer 4s linear infinite;
+}
+
+.ff-thinking-preview-label svg { color: currentColor; }
+
+.ff-thinking-preview-viewport { position: relative; min-width: 0; flex: 1; overflow: hidden; }
+.ff-thinking-preview-leaving {
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: ff-thinking-line-exit 300ms cubic-bezier(.4, 0, .2, 1) both;
+}
+.ff-thinking-preview-line {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
+  animation: ff-thinking-line-enter 300ms cubic-bezier(.4, 0, .2, 1) both;
+}
+
+.ff-thinking-preview-line.is-overflowing {
+  padding-right: 16px;
+  mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+}
+
+@keyframes ff-thinking-line-exit {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-0.8em); }
+}
+
+@keyframes ff-thinking-line-enter {
+  from { opacity: 0; transform: translateY(0.8em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 0–2s moves across the label, then 2–4s rests at the edge. */
+@keyframes ff-thinking-shimmer {
+  0% { background-position: 100% 50%; }
+  50% { background-position: 0% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-thinking-preview-label,
+  .ff-thinking-preview-line { animation: none; }
+  .ff-thinking-preview-leaving { display: none; }
+}
+
+:root[data-ff-motion="reduce"] .ff-thinking-preview-label,
+:root[data-ff-motion="reduce"] .ff-thinking-preview-line { animation: none; }
+:root[data-ff-motion="reduce"] .ff-thinking-preview-leaving { display: none; }

@@ -1,0 +1,53 @@
+.ff-team-progress { margin: 0; padding: 8px 0; border-top: 1px solid color-mix(in srgb, var(--cc-line) 60%, transparent); font-family: var(--cc-font); color: var(--cc-text-muted); }
+.ff-team-progress[hidden] { display: none; }
+.ff-team-progress button { min-height: 36px; border: 0; border-radius: 7px; background: transparent; color: inherit; touch-action: manipulation; }
+.ff-team-progress button:hover:not(:disabled) { background: var(--cc-subtle-hover); color: var(--cc-text); }
+.ff-team-progress button:disabled { opacity: .45; cursor: default; }
+.ff-team-progress button:focus-visible, .ff-team-progress summary:focus-visible { outline: 2px solid var(--cc-accent); outline-offset: 2px; }
+.ff-team-progress-header, .ff-team-progress-header > div { display: flex; align-items: center; gap: 8px; }
+.ff-team-progress-header { justify-content: space-between; flex-wrap: wrap; padding-inline: 12px; }
+.ff-team-progress-header > div { min-width: 0; flex-wrap: wrap; }
+.ff-team-progress-header strong { color: var(--cc-text-soft); font-size: .78rem; font-weight: 590; }
+.ff-team-progress-header small { color: var(--cc-text-faint); font-size: .66rem; font-variant-numeric: tabular-nums; }
+.ff-team-progress-header > button { display: inline-flex; align-items: center; gap: 6px; padding-inline: 9px; font-size: .73rem; }
+.ff-team-state-details { margin: 2px 6px 0; }
+.ff-team-state-details > summary { display: flex; align-items: center; gap: 6px; min-height: 32px; padding-inline: 6px; border-radius: 7px; color: var(--cc-text-faint); font-size: .68rem; cursor: pointer; list-style: none; }
+.ff-team-state-details > summary::-webkit-details-marker { display: none; }
+.ff-team-state-details[open] > summary > svg { transform: rotate(90deg); }
+.ff-team-state-details > summary:hover { background: var(--cc-subtle-hover); color: var(--cc-text-muted); }
+.ff-team-state-counts { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; padding: 8px 12px 0; margin: 0; }
+.ff-team-state-counts li { display: inline-flex; align-items: center; gap: 6px; font-size: .68rem; }
+.ff-team-state-counts li > i { width: 5px; height: 5px; border-radius: 50%; background: var(--cc-text-faint); }
+.ff-team-state-counts .is-running > i { background: var(--cc-green); }
+.ff-team-state-counts .is-waiting_permission > i { background: var(--cc-amber); }
+.ff-team-state-counts .is-error > i { background: var(--cc-red); }
+.ff-team-state-counts b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--cc-text-soft); }
+.ff-team-progress-note { margin: 9px 12px 0; color: var(--cc-text-faint); font-size: .64rem; line-height: 1.5; }
+.ff-team-collection-status { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 12px 12px 0; font-size: .7rem; font-variant-numeric: tabular-nums; }
+.ff-team-collection-status > svg { flex: 0 0 auto; }
+.ff-team-collection-status > span { flex: 1 1 200px; }
+.ff-team-collection-status > button { display: inline-flex; align-items: center; gap: 5px; padding-inline: 8px; font-size: .68rem; }
+.ff-team-results-toggle { display: flex; align-items: center; width: calc(100% - 12px); gap: 7px; margin: 8px 6px 0; padding-inline: 6px; text-align: left; font-size: .73rem; }
+.ff-team-results-toggle > span { flex: 1; }
+.ff-team-results-toggle > small { color: var(--cc-text-faint); font-size: .65rem; }
+.ff-team-results { padding: 0 12px; }
+.ff-team-results-scope { margin: 4px 0 12px; color: var(--cc-text-faint); font-size: .66rem; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.ff-team-results > ol { padding: 0; margin: 0; list-style: none; max-height: min(440px, 50dvh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.ff-team-results > ol > li { padding: 8px 0; }
+.ff-team-results > ol > li + li { border-top: 1px solid color-mix(in srgb, var(--cc-line) 50%, transparent); }
+.ff-team-result-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ff-team-result-heading > button { display: inline-flex; align-items: center; min-width: 0; max-width: 100%; gap: 6px; padding-inline: 5px; margin-left: -5px; text-align: left; }
+.ff-team-result-heading strong { overflow-wrap: anywhere; color: var(--cc-text-soft); font-size: .75rem; font-weight: 570; }
+.ff-team-result-heading svg { flex: 0 0 auto; }
+.ff-team-result-heading > small { color: var(--cc-text-faint); font-size: .64rem; }
+.ff-team-result-source, .ff-team-result-note { margin: 3px 0; color: var(--cc-text-faint); font-size: .66rem; line-height: 1.5; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ff-team-results .is-error .ff-team-result-note { color: var(--cc-red-text, var(--cc-red)); }
+.ff-team-results details { margin: 5px 0; }
+.ff-team-results summary { display: flex; align-items: center; gap: 6px; min-height: 32px; color: var(--cc-text-muted); font-size: .68rem; cursor: pointer; }
+.ff-team-results pre { margin: 5px 0 10px; padding-left: 12px; border-left: 2px solid var(--cc-line); color: var(--cc-text-muted); font: inherit; font-size: .74rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ff-team-results > footer { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--cc-line); }
+.ff-team-results > footer > span { color: var(--cc-text-faint); font-size: .65rem; flex: 1 1 180px; }
+.ff-team-results > footer > button { display: inline-flex; align-items: center; gap: 6px; padding-inline: 10px; background: var(--cc-subtle-fill); color: var(--cc-text); font-size: .7rem; }
+.ff-team-action-error { padding: 0 12px; color: var(--cc-red-text, var(--cc-red)); font-size: .72rem; overflow-wrap: anywhere; }
+@media (max-width: 620px) { .ff-team-progress-header > button { min-height: 44px; } .ff-team-results > footer > button { width: 100%; justify-content: center; min-height: 44px; } .ff-team-state-counts { gap: 8px 12px; } }
+@media (pointer: coarse) { .ff-team-progress button, .ff-team-progress summary { min-height: 44px; } }

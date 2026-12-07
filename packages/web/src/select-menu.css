@@ -1,0 +1,293 @@
+.ff-select-menu {
+  position: relative;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.cc-composer-select.is-model {
+  width: min(360px, calc(100% - 190px));
+  max-width: 360px;
+}
+
+.cc-composer-select.is-permission {
+  width: auto;
+  max-width: 176px;
+  flex: 0 0 auto;
+}
+
+.cc-composer-select.is-effort {
+  width: auto;
+  max-width: 154px;
+  flex: 0 0 auto;
+}
+
+.cc-composer-select.is-effort .ff-select-value strong {
+  font-family: var(--cc-font);
+  font-size: max(0.94rem, 14px);
+  font-weight: 500;
+}
+
+.cc-composer-select.is-permission.is-auto .ff-select-trigger {
+  border-color: var(--cc-amber-line);
+  background: var(--cc-amber-soft);
+  color: var(--cc-amber);
+}
+
+.cc-composer-select.is-permission .ff-select-value small {
+  display: none;
+}
+
+.cc-composer-select.is-permission .ff-select-value strong {
+  font-family: var(--cc-font);
+  font-size: max(0.94rem, 14px);
+  font-weight: 500;
+}
+
+.cc-form-select-menu {
+  width: 100%;
+  max-width: none;
+}
+
+.cc-form-select-menu .ff-select-trigger {
+  min-height: 46px;
+  border-color: var(--cc-line);
+  border-radius: var(--cc-radius-control);
+  background: var(--cc-control-bg, var(--cc-surface-1));
+}
+
+.cc-form-select-menu .ff-select-value strong {
+  font-family: var(--cc-font);
+  font-size: max(0.94rem, 14px);
+  font-weight: 500;
+}
+
+.ff-select-trigger {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 0 11px;
+  border: 1px solid transparent;
+  border-radius: var(--cc-radius-control);
+  background: var(--cc-subtle-fill);
+  color: var(--cc-text-soft);
+  text-align: left;
+  transition: border-color 130ms ease, background-color 130ms ease, color 130ms ease, box-shadow 130ms ease;
+}
+
+.ff-select-trigger:hover:not(:disabled),
+.ff-select-menu.is-open .ff-select-trigger {
+  border-color: var(--cc-line);
+  background: var(--cc-subtle-hover);
+  color: var(--cc-text);
+}
+
+.ff-select-trigger:focus-visible {
+  outline: 2px solid var(--cc-line-focus);
+  outline-offset: 2px;
+  border-color: var(--cc-line-focus);
+  box-shadow: none;
+}
+
+.ff-select-icon,
+.ff-select-chevron {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.ff-select-chevron {
+  margin-left: auto;
+  color: var(--cc-text-muted);
+  transition: transform 130ms ease;
+}
+
+.ff-select-menu.is-open .ff-select-chevron {
+  transform: rotate(180deg);
+}
+
+.ff-select-value {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 7px;
+  overflow: hidden;
+}
+
+.ff-select-value small {
+  flex: 0 0 auto;
+  color: var(--cc-text-muted);
+  font-size: max(0.74rem, 12px);
+  font-weight: 560;
+}
+
+.ff-select-value strong {
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  font-family: var(--cc-font);
+  font-size: max(0.94rem, 14px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ff-select-compact-value {
+  display: none;
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  font-size: max(0.81rem, 12px);
+  font-weight: 500;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ff-select-popover {
+  position: absolute;
+  z-index: 210;
+  bottom: calc(100% + 9px);
+  left: 0;
+  width: max(290px, 100%);
+  max-width: min(410px, calc(100vw - 28px));
+  max-height: min(430px, 56vh);
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid var(--cc-line);
+  border-radius: var(--cc-radius-popover);
+  background: var(--cc-control-bg);
+  color: var(--cc-text);
+  box-shadow: var(--cc-shadow-float);
+  animation: ff-select-in 120ms ease-out;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cc-line-strong) transparent;
+}
+
+.ff-select-popover.is-floating {
+  position: fixed;
+  /* The portal is attached to body, outside .ff-select-menu.is-down. Clear
+     the anchored fallback before the measured position supplies one side. */
+  top: auto;
+  bottom: auto;
+  /* Portalled to body: must clear drawers, transcript, composer and dialogs. */
+  z-index: 1000;
+}
+
+.ff-select-group + .ff-select-group {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--cc-hairline);
+}
+
+.ff-select-group-label {
+  padding: 8px 10px 6px;
+  color: var(--cc-text-muted);
+  font-size: max(0.81rem, 12px);
+  font-weight: 560;
+  letter-spacing: 0;
+}
+
+.ff-select-group > button {
+  display: grid;
+  width: 100%;
+  min-height: 48px;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px 7px 7px;
+  border: 0;
+  border-radius: var(--cc-radius-control);
+  background: transparent;
+  color: var(--cc-text-soft);
+  text-align: left;
+  transition: background-color 130ms ease, color 130ms ease;
+}
+
+.ff-select-group > button:hover:not(:disabled) {
+  background: var(--cc-subtle-hover);
+  color: var(--cc-text);
+}
+
+.ff-select-group > button:focus-visible {
+  outline: 2px solid var(--cc-line-focus);
+  outline-offset: -2px;
+  background: var(--cc-subtle-hover);
+  color: var(--cc-text);
+}
+
+.ff-select-group > button.is-selected {
+  background: color-mix(in srgb, var(--cc-accent-soft) 52%, var(--cc-subtle-fill));
+  color: var(--cc-text);
+}
+
+.ff-select-check {
+  display: inline-grid;
+  width: 20px;
+  color: var(--cc-accent);
+  place-items: center;
+}
+
+.ff-select-option-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ff-select-option-copy strong {
+  font-size: max(0.94rem, 14px);
+  font-weight: 530;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.ff-select-option-copy small {
+  color: var(--cc-text-muted);
+  font-size: max(0.81rem, 12px);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+@keyframes ff-select-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-select-popover { animation: none; }
+}
+
+@media (max-width: 620px) {
+  .cc-composer-select.is-model,
+  .cc-composer-select.is-effort,
+  .cc-composer-select.is-permission {
+    width: 100%;
+    max-width: none;
+  }
+
+  .ff-select-menu,
+  .ff-select-trigger {
+    width: 100%;
+  }
+
+  .ff-select-popover {
+    right: 0;
+    left: auto;
+    width: min(390px, calc(100vw - 28px));
+  }
+}
+
+@media (max-width: 380px) {
+  .cc-composer-select.is-model .ff-select-value {
+    display: flex;
+  }
+
+  .cc-composer-select.is-model .ff-select-value strong {
+    font-size: max(0.875rem, 13px);
+  }
+}

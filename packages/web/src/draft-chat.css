@@ -1,0 +1,49 @@
+.cc-draft-chat {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  align-content: center;
+  padding: 40px clamp(20px, 5vw, 84px) 80px;
+}
+
+.cc-draft-chat-content { width: min(100%, var(--ff-conversation-width, 760px)); margin: 0 auto; }
+.cc-draft-chat header { margin-bottom: 24px; text-align: left; }
+.cc-draft-chat h1 { margin: 0 0 8px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; letter-spacing: -0.03em; }
+.cc-draft-chat header p { margin: 0; color: var(--cc-text-muted); line-height: 1.6; }
+.cc-draft-composer { overflow: hidden; padding: 8px; background: var(--cc-surface-1); border: 1px solid var(--cc-line-strong); border-radius: 22px; box-shadow: none; }
+.cc-draft-composer:focus-within { border-color: color-mix(in srgb, var(--cc-text-muted) 55%, transparent); }
+.cc-draft-composer textarea { display: block; width: 100%; min-height: 72px; max-height: 44vh; resize: vertical; border: 0; outline: none; background: transparent; color: var(--cc-text); padding: 14px 10px; line-height: 1.55; font-family: var(--cc-chat-font); font-size: 1rem; }
+.cc-draft-composer textarea::placeholder { color: var(--cc-text-muted); }
+.cc-draft-composer textarea:focus-visible { outline: none; }
+.cc-draft-composer-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 5px; }
+.cc-draft-composer-controls .ff-select-menu { min-width: 0; max-width: 100%; }
+.cc-draft-send { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; margin-left: auto; border: 0; border-radius: 10px; background: var(--cc-primary-bg); color: var(--cc-on-primary); cursor: pointer; }
+.cc-draft-send:not(:disabled):hover { background: var(--cc-primary-hover); }
+.cc-draft-composer-controls .ff-select-trigger { min-height: 34px; padding-inline: 7px; background: transparent; }
+.cc-draft-composer-controls .ff-select-value strong { font-size: max(13px, 0.8125rem); }
+@media (pointer: coarse) {
+  .cc-draft-send { min-width: 44px; min-height: 44px; }
+  .cc-draft-composer-controls .ff-select-trigger { min-height: 44px; }
+}
+.cc-draft-send.is-retry { display: flex; align-items: center; justify-content: center; flex-basis: auto; width: auto; gap: 8px; padding: 0 14px; font-size: 0.85rem; }
+.cc-draft-context { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.cc-draft-context .ff-select-menu { min-width: 0; max-width: 100%; }
+.cc-draft-key-hint { margin-left: auto; color: var(--cc-text-faint); font-size: 0.76rem; }
+.cc-draft-status { min-height: 1.5em; margin: 12px 4px 0; color: var(--cc-text-muted); font-size: 0.83rem; line-height: 1.5; overflow-wrap: anywhere; }
+.cc-draft-recovery { display: grid; gap: 6px; margin: 14px 4px 0; color: var(--cc-text-muted); font-size: 0.81rem; }
+.cc-draft-recovery > strong { color: var(--cc-text); font-size: 0.82rem; font-weight: 600; }
+.cc-draft-recovery button { display: flex; align-items: baseline; gap: 8px; width: fit-content; max-width: 100%; padding: 0; border: 0; background: transparent; color: var(--cc-blue-text); cursor: pointer; font: inherit; text-align: left; }
+.cc-draft-recovery button:hover { text-decoration: underline; }
+.cc-draft-recovery button span { overflow: hidden; color: var(--cc-text-muted); text-overflow: ellipsis; white-space: nowrap; }
+.cc-draft-storage-recovery > textarea { display: block; box-sizing: border-box; width: 100%; margin-bottom: 12px; padding: 12px; resize: vertical; border: 1px solid var(--cc-line); border-radius: 10px; background: var(--cc-surface-1); color: var(--cc-text); font: 0.78rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.cc-draft-storage-recovery > div:last-child { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.cc-draft-storage-recovery > div:last-child button { min-height: 34px; padding: 0 12px; border: 1px solid var(--cc-line-strong); border-radius: 8px; background: var(--cc-surface-1); color: var(--cc-text); cursor: pointer; font: inherit; }
+@media (max-width: 650px) {
+  .cc-draft-chat { padding: 24px 16px 36px; }
+  .cc-draft-chat header { margin-bottom: 24px; }
+  .cc-draft-key-hint { display: none; }
+  .cc-draft-composer { border-radius: 20px; }
+  .cc-draft-composer textarea { padding: 12px; }
+}

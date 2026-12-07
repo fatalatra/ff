@@ -1,0 +1,29 @@
+{
+  "name": "ff",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ff — agentic IDE / orchestrator for coding agents (native GLM runtime + ACP agents like Grok Build)",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.17.1",
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "pnpm clean && pnpm -r --filter './packages/*' run build",
+    "typecheck": "pnpm build && pnpm -r --filter './packages/*' run typecheck",
+    "test": "pnpm build && pnpm -r --filter './packages/*' run test",
+    "check:hygiene": "node scripts/check-source-hygiene.mjs",
+    "verify": "pnpm check:hygiene && pnpm typecheck && pnpm test",
+    "dev": "pnpm build && pnpm --parallel --filter @ff/core --filter @ff/web run dev",
+    "dev:core": "pnpm build && pnpm --filter @ff/core run dev",
+    "start": "pnpm --filter @ff/core run start",
+    "dev:web": "pnpm --filter @ff/web run dev",
+    "ff": "node packages/cli/dist/ff.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "tsx": "^4.20.0",
+    "@types/node": "^24.3.0"
+  }
+}

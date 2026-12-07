@@ -1,0 +1,851 @@
+/* Conversation layout. Shared palette and control styling live in appearance
+   and product-polish; this module owns the reading/writing proportions. */
+
+/* A compact app bar is shared with the navigator at every density. */
+:root[data-ff-density="compact"] {
+  --cc-header-height: 52px;
+}
+
+:root {
+  /* One deliberate reading measure for both the transcript and the composer. */
+  --ff-conversation-width: 760px;
+  --cc-chat-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif;
+  --cc-header-height: 50px;
+}
+
+.cc-transcript-inner {
+  width: min(100%, var(--ff-conversation-width));
+  padding: 20px 20px 24px;
+}
+
+.cc-transcript-inner.is-empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cc-workspace-header {
+  min-height: var(--cc-header-height);
+  height: var(--cc-header-height);
+  flex: 0 0 var(--cc-header-height);
+  padding-inline: 16px;
+  background: var(--cc-workspace);
+  backdrop-filter: none;
+}
+
+.cc-workspace-header .cc-header-open,
+.cc-workspace-header .cc-header-delegate {
+  border-color: transparent;
+  background: transparent;
+  font-weight: 530;
+}
+
+.cc-workspace-header .cc-header-open:hover:not(:disabled),
+.cc-workspace-header .cc-header-delegate:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--cc-subtle-hover);
+}
+
+.cc-workspace-header .cc-header-delegate {
+  color: var(--cc-accent-text);
+}
+
+.cc-workspace-header .cc-role-pill {
+  border-color: transparent;
+  background: transparent;
+  font-weight: 500;
+}
+
+.cc-title-line h1 {
+  font-size: max(15px, 0.975rem);
+  font-weight: 620;
+  letter-spacing: -0.015em;
+}
+
+.cc-breadcrumb {
+  height: 14px;
+  font-size: max(11px, 0.75rem);
+  line-height: 1;
+}
+
+.cc-workspace-header .cc-header-open,
+.cc-workspace-header .cc-header-delegate {
+  font-size: max(13px, 0.875rem);
+}
+
+.cc-workspace-header .cc-icon-button > svg {
+  width: 19px;
+  height: 19px;
+}
+
+.cc-workspace-header .cc-icon-button {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  min-height: 34px;
+}
+
+.cc-workspace-header .cc-header-open,
+.cc-workspace-header .cc-header-delegate {
+  min-height: 34px;
+}
+
+.cc-action-dock {
+  container-name: composer-dock;
+  container-type: inline-size;
+  max-height: calc(100% - 180px);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 8px max(20px, calc((100% - var(--ff-conversation-width)) / 2)) calc(12px + env(safe-area-inset-bottom));
+}
+
+.cc-message.is-user {
+  width: fit-content;
+  max-width: 86%;
+  margin-left: auto;
+  padding: 10px 16px;
+  grid-template-columns: minmax(0, 1fr);
+  border: 0;
+  border-radius: 18px;
+  background: var(--cc-subtle-fill);
+}
+
+.cc-message.is-user .cc-message-avatar {
+  display: none;
+}
+
+.cc-message.is-user .cc-message-body > header {
+  margin-bottom: 5px;
+}
+
+.cc-message.is-assistant {
+  padding-block: 8px 10px;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 0;
+}
+
+.cc-message.is-assistant .cc-message-avatar {
+  display: none;
+}
+
+.cc-message .cc-prose {
+  font-family: var(--cc-chat-font);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.cc-message-body {
+  position: relative;
+}
+
+/* Message provenance stays available to assistive tech and on hover, but does
+   not turn every turn into a dated card. Token accounting remains in Inspector. */
+.cc-message-body > .cc-message-meta {
+  display: flex;
+  width: max-content;
+  min-height: 0;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 2px auto;
+  color: var(--cc-text-faint);
+  font-size: max(12px, 0.78rem);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.cc-message:hover .cc-message-meta,
+.cc-message:focus-within .cc-message-meta,
+.cc-message.is-live .cc-message-meta {
+  opacity: 1;
+}
+
+.cc-message.is-user .cc-message-body > .cc-message-meta {
+  margin-bottom: 3px;
+}
+
+.cc-message-meta time {
+  color: inherit;
+}
+
+.cc-message-edit {
+  display: inline-grid;
+  width: 26px;
+  height: 26px;
+  margin-left: 2px;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.cc-message-edit:hover:not(:disabled),
+.cc-message-edit:focus-visible:not(:disabled) {
+  background: var(--cc-surface-hover);
+  color: var(--cc-text);
+}
+
+.cc-message-edit:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+
+.cc-message-editor {
+  display: grid;
+  gap: 9px;
+  min-width: min(620px, 100%);
+}
+
+.cc-message-editor textarea {
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  border: 1px solid var(--cc-line-strong);
+  border-radius: 10px;
+  outline: 0;
+  background: var(--cc-control-bg);
+  color: var(--cc-text);
+  font: inherit;
+  line-height: 1.48;
+  padding: 10px 11px;
+}
+
+.cc-message-editor textarea:focus-visible {
+  border-color: var(--cc-accent-line);
+  box-shadow: 0 0 0 3px var(--cc-accent-soft);
+}
+
+.cc-message-editor p {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  color: var(--cc-text-muted);
+  font-size: .78rem;
+  line-height: 1.42;
+}
+
+.cc-message-editor p svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--cc-amber);
+}
+
+.cc-message-editor footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.cc-message-editor footer button {
+  min-height: 32px;
+  padding: 6px 10px;
+  font-size: .78rem;
+}
+
+@media (hover: none) {
+  .cc-message-body > .cc-message-meta {
+    opacity: 1;
+  }
+}
+
+.cc-title-line {
+  gap: 8px;
+}
+
+.cc-composer {
+  border-radius: 22px;
+  background: var(--cc-surface-1);
+  box-shadow: none;
+}
+
+.cc-composer.is-running {
+  border-color: var(--cc-line-strong);
+}
+
+.cc-composer:focus-within {
+  border-color: var(--cc-line-strong);
+  box-shadow: 0 0 0 2px var(--cc-focus-halo);
+}
+
+.cc-composer > textarea {
+  min-height: 72px;
+  padding: 17px 18px 9px;
+  font-family: var(--cc-chat-font);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.cc-composer-footer {
+  min-height: 44px;
+  gap: 6px;
+  padding: 2px 10px 10px;
+}
+
+.cc-composer-tools {
+  min-width: 0;
+  gap: 2px;
+  flex-wrap: nowrap;
+}
+
+.cc-composer-tools .ff-select-value strong,
+.cc-composer-actions .ff-select-value strong {
+  font-family: var(--cc-font);
+  font-size: max(13px, 0.8125rem);
+  font-weight: 500;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.cc-composer-actions .ff-select-trigger {
+  min-height: 34px;
+  padding-inline: 7px;
+  background: transparent;
+}
+
+.cc-thinking {
+  border-color: transparent;
+  background: transparent;
+  margin-block: 3px;
+}
+
+.cc-thinking > summary {
+  min-height: 30px;
+  padding: 4px 8px;
+  font-size: max(12px, 0.8125rem);
+}
+
+.cc-tool-call + .cc-tool-call {
+  margin-top: 2px;
+}
+
+.cc-tool-summary-copy strong {
+  font-size: max(12px, 0.8125rem);
+}
+
+.ff-transcript-activity-body .cc-markdown + .cc-tool-call,
+.ff-transcript-activity-body .cc-tool-call + .cc-markdown,
+.ff-transcript-activity-body .cc-tool-call + .cc-tool-call,
+.ff-transcript-activity-body .cc-thinking + .cc-markdown,
+.ff-transcript-activity-body .cc-thinking + .cc-tool-call {
+  margin-top: 4px;
+}
+
+.ff-transcript-activity-body .cc-tool-call > summary,
+.ff-transcript-activity-body .cc-thinking > summary,
+.ff-transcript-activity-body .cc-block-error summary {
+  min-height: 32px;
+}
+
+/* A failed action remains obvious, while its diagnostic payload stays a
+   deliberate disclosure instead of painting a full transcript section red. */
+.cc-block-error {
+  margin-block: 5px;
+}
+
+.cc-block-error summary {
+  min-height: 32px;
+  padding-block: 4px;
+}
+
+/* A turn's work is a secondary disclosure, not another full-size message. */
+.ff-transcript-activity {
+  margin-block: 4px;
+  min-width: 0;
+  color: var(--cc-text-muted);
+}
+
+.ff-transcript-activity > summary {
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 9px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  cursor: pointer;
+  list-style: none;
+  font-size: max(12px, 0.8125rem);
+}
+
+.ff-transcript-activity > summary::-webkit-details-marker { display: none; }
+.ff-transcript-activity > summary:hover { background: var(--cc-subtle-hover); }
+.ff-transcript-activity > summary:focus-visible { outline: 2px solid var(--cc-blue-text); }
+.ff-transcript-activity > summary small { display: inline-flex; align-items: center; gap: 4px; font: inherit; color: var(--cc-text-faint); }
+.ff-transcript-activity > summary .is-error { color: var(--cc-red-text); }
+.ff-transcript-activity > summary .is-warning { color: var(--cc-amber-text); }
+.ff-transcript-activity > summary .is-running { color: var(--cc-green-text); }
+.ff-activity-counter { font-variant-numeric: tabular-nums; }
+.ff-activity-progress {
+  display: block;
+  flex-basis: 100%;
+  width: 100%;
+  height: 4px;
+  appearance: none;
+  border: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--cc-subtle-hover);
+  color: var(--cc-text-muted);
+}
+.ff-activity-progress::-webkit-progress-bar { background: var(--cc-subtle-hover); border-radius: 3px; }
+.ff-activity-progress::-webkit-progress-value { background: var(--cc-text-muted); border-radius: 3px; }
+.ff-activity-progress::-moz-progress-bar { background: var(--cc-text-muted); border-radius: 3px; }
+.ff-activity-chevron { margin-left: auto; flex-shrink: 0; }
+.ff-transcript-activity[open] .ff-activity-chevron { transform: rotate(180deg); }
+.ff-transcript-activity-body {
+  max-height: min(480px, 55vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  margin: 3px 0 7px 12px;
+  padding-left: 10px;
+  border-left: 1px solid var(--cc-line);
+}
+
+.ff-message-actions { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--cc-text-faint); font-size: 0.75rem; }
+.ff-message-actions button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: inherit; cursor: pointer; }
+.ff-message-actions button:hover { background: var(--cc-subtle-hover); color: var(--cc-text); }
+.ff-message-actions button:focus-visible { outline: 2px solid var(--cc-blue-text); }
+@media (pointer: coarse) {
+  .ff-message-actions button { min-width: 44px; min-height: 44px; }
+  .ff-transcript-activity > summary { min-height: 44px; }
+}
+
+.cc-composer-tools .cc-composer-select.is-model {
+  width: auto;
+  max-width: 300px;
+  min-width: 120px;
+  flex: 1 1 170px;
+}
+
+.cc-composer-tools .ff-select-trigger {
+  min-height: 34px;
+  padding-inline: 7px;
+  gap: 5px;
+  border-color: transparent;
+  background: transparent;
+}
+
+.cc-composer-tools .ff-select-trigger:hover:not(:disabled),
+.cc-composer-tools .ff-select-menu.is-open .ff-select-trigger {
+  background: var(--cc-subtle-hover);
+}
+
+.cc-composer-tools .is-permission.is-auto .ff-select-trigger {
+  color: var(--cc-amber-text);
+  background: transparent;
+  border-color: transparent;
+}
+
+.cc-composer-plus,
+.cc-composer-action {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.cc-composer-action.has-label {
+  min-height: 34px;
+}
+
+.cc-composer-plus:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--cc-subtle-hover);
+}
+
+.cc-composer-actions {
+  gap: 5px;
+}
+
+.cc-composer-dispatch-note:not(.is-retry):not(.is-accepted) {
+  margin: 0 16px 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: max(12px, 0.75rem);
+  line-height: 1.5;
+}
+
+.ff-reply-recovery-link {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: var(--cc-radius-control);
+  background: var(--cc-subtle-fill);
+  color: var(--cc-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: max(13px, 0.875rem);
+}
+
+.ff-reply-recovery-link:hover {
+  background: var(--cc-subtle-hover);
+}
+
+.cc-composer-expand {
+  display: inline-grid;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cc-radius-control);
+  background: transparent;
+  color: var(--cc-text-faint);
+  cursor: pointer;
+}
+
+.cc-composer-expand:hover:not(:disabled) {
+  background: var(--cc-subtle-hover);
+  color: var(--cc-text);
+}
+
+.cc-composer-context {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding-inline: 5px;
+  color: var(--cc-text-faint);
+  font-size: max(11px, 0.72rem);
+  opacity: 0.82;
+}
+
+.cc-composer-context > .ff-composer-key-hint {
+  display: inline;
+  margin-left: auto;
+  color: var(--cc-text-faint);
+  font-size: max(12px, 0.75rem);
+}
+
+.cc-composer-context > .cc-composer-activity {
+  margin-left: auto;
+}
+
+/* Desktop has room for the actual selection names; reserve compact labels for
+   the narrow composer rules below instead of truncating model/effort choices. */
+@container composer-dock (min-width: 721px) {
+  .cc-composer-tools .ff-select-value,
+  .cc-composer-actions .ff-select-value,
+  .cc-composer-tools .ff-select-value strong,
+  .cc-composer-actions .ff-select-value strong {
+    overflow: visible;
+    text-overflow: clip;
+  }
+}
+
+.cc-environment-busy {
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 23px 23px 0 0;
+}
+
+.cc-environment-busy strong {
+  font-size: max(14px, 0.94rem);
+  font-weight: 580;
+}
+
+.cc-environment-busy small {
+  line-height: 1.45;
+}
+
+.cc-environment-busy-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+}
+
+.cc-environment-busy-actions {
+  gap: 4px;
+}
+
+.cc-environment-busy-actions button {
+  min-height: 40px;
+  padding-inline: 9px;
+  font-size: max(13px, 0.875rem);
+}
+
+.cc-followup-queue > header {
+  padding: 9px 14px 7px;
+}
+
+.cc-followup-queue > header strong {
+  font-size: max(14px, 0.94rem);
+  font-weight: 580;
+}
+
+.cc-followup-queue > header small {
+  font-size: max(12px, 0.81rem);
+}
+
+.cc-followup-item > div > strong {
+  font-size: max(14px, 0.94rem);
+  font-weight: 500;
+}
+
+.ff-queue-editor-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding-top: 5px;
+}
+
+.ff-queue-editor-tools > small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  color: var(--cc-text-muted);
+  font-size: max(11px, 0.71rem);
+}
+
+.ff-queue-editor-tools > small.is-warning {
+  color: var(--cc-amber-text);
+}
+
+.cc-followup-edit .ff-queue-editor-tools > button {
+  display: inline-flex;
+  width: auto;
+  min-height: 32px;
+  align-items: center;
+  gap: 5px;
+  padding-inline: 8px;
+  font-size: max(11px, 0.71rem);
+}
+
+.cc-modal:has(.ff-writing-room) {
+  width: min(960px, calc(100vw - 40px));
+  max-width: none;
+  max-height: calc(100dvh - 40px);
+}
+
+.ff-writing-room {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  padding: 0 24px 20px;
+}
+
+.ff-writing-room-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 15px;
+  color: var(--cc-text-faint);
+  font-size: max(11px, 0.74rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.ff-writing-room-caption > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ff-writing-room-caption .is-over-limit {
+  color: var(--cc-red-text);
+}
+
+.ff-writing-room textarea {
+  display: block;
+  width: 100%;
+  height: clamp(160px, 48dvh, 560px);
+  min-height: 120px;
+  resize: none;
+  padding: 18px;
+  border: 1px solid var(--cc-hairline);
+  border-radius: 14px;
+  outline: none;
+  background: var(--cc-workspace);
+  color: var(--cc-text);
+  font: inherit;
+  font-size: max(14px, 1rem);
+  line-height: 1.75;
+  scrollbar-width: thin;
+}
+
+.ff-writing-room textarea:focus-visible {
+  border-color: var(--cc-line-strong);
+  box-shadow: 0 0 0 3px var(--cc-focus-halo);
+  outline: none;
+}
+
+.ff-writing-room textarea::placeholder {
+  color: var(--cc-text-faint);
+}
+
+.ff-writing-room-hint {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-block: 12px 20px;
+  color: var(--cc-text-muted);
+  font-size: max(11px, 0.75rem);
+  line-height: 1.5;
+}
+
+.ff-writing-room-hint kbd {
+  flex-shrink: 0;
+  color: var(--cc-text-faint);
+  font: inherit;
+}
+
+.ff-writing-room > footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ff-writing-room-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 12px;
+}
+
+.ff-writing-room-files > span {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--cc-subtle-fill);
+  color: var(--cc-text-muted);
+  font-size: max(11px, 0.73rem);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@container composer-dock (max-width: 720px) {
+  .cc-composer-footer {
+    grid-template-columns: minmax(0, 1fr);
+    display: grid;
+    gap: 2px;
+  }
+
+  .cc-composer-tools {
+    display: grid;
+    grid-template-columns: 44px minmax(120px, 1fr) minmax(60px, auto) minmax(92px, auto);
+    width: 100%;
+  }
+
+  .cc-composer-tools .cc-composer-select {
+    width: 100%;
+    max-width: none;
+  }
+
+  .cc-composer-tools .cc-composer-select.is-model {
+    width: 100%;
+    max-width: none;
+  }
+
+  .cc-composer-actions {
+    justify-content: flex-end;
+  }
+
+  .cc-composer-actions .is-delivery {
+    width: 44px;
+    flex: 0 0 44px;
+  }
+
+  .cc-composer-actions .is-delivery .ff-select-trigger {
+    min-height: 44px;
+    padding: 8px;
+    justify-content: center;
+  }
+
+  .cc-composer-actions .is-delivery .ff-select-value,
+  .cc-composer-actions .is-delivery .ff-select-chevron {
+    display: none;
+  }
+
+  .cc-composer-context > .ff-composer-key-hint {
+    display: none;
+  }
+}
+
+@container composer-dock (max-width: 360px) {
+  .cc-composer-tools {
+    grid-template-columns: 44px minmax(0, 1fr) 52px 60px;
+  }
+
+  .cc-composer-select.is-effort .ff-select-value,
+  .cc-composer-select.is-effort .ff-select-icon,
+  .cc-composer-select.is-effort .ff-select-chevron,
+  .cc-composer-select.is-permission .ff-select-value,
+  .cc-composer-select.is-permission .ff-select-icon,
+  .cc-composer-select.is-permission .ff-select-chevron {
+    display: none;
+  }
+
+  .cc-composer-select.is-effort .ff-select-compact-value,
+  .cc-composer-select.is-permission .ff-select-compact-value {
+    display: block;
+  }
+}
+
+@media (max-width: 620px) {
+  .cc-workspace-header {
+    padding-inline: 8px;
+  }
+
+  .cc-transcript-inner {
+    padding: 20px 15px 24px;
+  }
+
+  .cc-action-dock {
+    padding-inline: 9px;
+  }
+
+  .cc-message.is-user {
+    max-width: 96%;
+  }
+
+  .cc-composer > textarea {
+    min-height: 72px;
+    padding: 16px 16px 8px;
+  }
+
+  .cc-modal:has(.ff-writing-room) {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+
+  .ff-writing-room {
+    padding: 0 14px 14px;
+  }
+
+  .ff-writing-room-hint kbd {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .cc-workspace-header .cc-icon-button,
+  .cc-workspace-header .cc-header-open,
+  .cc-workspace-header .cc-header-delegate {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .cc-composer-tools .ff-select-trigger,
+  .cc-composer-plus,
+  .cc-composer-action,
+  .ff-reply-recovery-link,
+  .cc-composer-expand,
+  .cc-followup-edit .ff-queue-editor-tools > button,
+  .cc-environment-busy-actions button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

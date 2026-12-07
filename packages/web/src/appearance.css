@@ -1,0 +1,630 @@
+/* Appearance module: import after styles.css so density overrides remain intentional. */
+
+/* Complete color themes. Every application surface resolves through these tokens. */
+:root {
+  --cc-overlay: rgba(3, 4, 6, 0.72);
+  --cc-glass: rgba(12, 13, 16, 0.9);
+  --cc-subtle-fill: rgba(255, 255, 255, 0.026);
+  --cc-subtle-hover: rgba(255, 255, 255, 0.05);
+  --cc-code-bg: #171717;
+  --cc-control-bg: #303030;
+  --cc-primary-bg: #f0efe9;
+  --cc-primary-hover: #ffffff;
+  --cc-on-primary: #16181d;
+  --cc-on-accent: #180b05;
+  --cc-accent-text: #f2b08f;
+  --cc-blue-text: #a8c9fa;
+  --cc-green-text: #a8dfbf;
+  --cc-amber-text: #d6b879;
+  --cc-red-text: #eca0a0;
+  --cc-hairline: color-mix(in srgb, var(--cc-line) 74%, transparent);
+  --cc-radius-control: 12px;
+  --cc-radius-popover: 16px;
+  --cc-radius-dialog: 22px;
+  --cc-focus-halo: color-mix(in srgb, var(--cc-accent) 18%, transparent);
+  --cc-shadow-control: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --cc-shadow-low: 0 4px 16px rgba(0, 0, 0, 0.18);
+  --cc-shadow-composer: 0 8px 28px rgba(0, 0, 0, 0.2), inset 0 1px var(--cc-subtle-fill);
+  --cc-shadow-float: 0 16px 48px rgba(0, 0, 0, 0.36), 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-ff-resolved-theme="light"] {
+  color-scheme: light;
+  --cc-bg: #ffffff;
+  --cc-nav: #f9f9f9;
+  --cc-workspace: #ffffff;
+  --cc-inspector: #f8f9fa;
+  --cc-surface-1: #ffffff;
+  --cc-surface-2: #f1f2f4;
+  --cc-surface-3: #e8eaed;
+  --cc-surface-hover: #e5e7eb;
+  --cc-line: rgba(23, 25, 29, 0.09);
+  --cc-line-strong: rgba(23, 25, 29, 0.16);
+  --cc-line-focus: #c84612;
+  --cc-text: #0d0d0d;
+  --cc-text-soft: #303030;
+  --cc-text-muted: #626262;
+  --cc-text-faint: #737373;
+  --cc-accent: #d94f18;
+  --cc-accent-hover: #c84612;
+  --cc-accent-pressed: #aa380d;
+  --cc-accent-soft: rgba(217, 79, 24, 0.09);
+  --cc-accent-line: rgba(217, 79, 24, 0.29);
+  --cc-green: #147a4b;
+  --cc-green-soft: rgba(20, 122, 75, 0.09);
+  --cc-green-line: rgba(20, 122, 75, 0.27);
+  --cc-amber: #95600c;
+  --cc-amber-soft: rgba(149, 96, 12, 0.09);
+  --cc-amber-line: rgba(149, 96, 12, 0.27);
+  --cc-red: #bd3e3e;
+  --cc-red-soft: rgba(189, 62, 62, 0.08);
+  --cc-red-line: rgba(189, 62, 62, 0.25);
+  --cc-blue: #2d63ad;
+  --cc-blue-soft: rgba(45, 99, 173, 0.09);
+  --cc-shadow-float: 0 16px 48px rgba(29, 33, 41, 0.12), 0 2px 8px rgba(29, 33, 41, 0.05);
+  --cc-overlay: rgba(28, 31, 38, 0.28);
+  --cc-glass: rgba(255, 255, 255, 0.88);
+  --cc-subtle-fill: rgba(23, 25, 29, 0.025);
+  --cc-subtle-hover: rgba(23, 25, 29, 0.055);
+  --cc-code-bg: #f5f6f8;
+  --cc-control-bg: #ffffff;
+  --cc-primary-bg: #202328;
+  --cc-primary-hover: #0f1114;
+  --cc-on-primary: #ffffff;
+  /* Dark text keeps the default orange accent above WCAG AA (4.66:1). */
+  --cc-on-accent: #180b05;
+  --cc-accent-text: #9e3a13;
+  --cc-blue-text: #275b9e;
+  --cc-green-text: #176b45;
+  --cc-amber-text: #79510d;
+  --cc-red-text: #9d3535;
+  --cc-shadow-control: 0 1px 3px rgba(29, 33, 41, 0.04);
+  --cc-shadow-low: 0 4px 16px rgba(29, 33, 41, 0.06);
+  --cc-shadow-composer: 0 8px 28px rgba(29, 33, 41, 0.07), inset 0 1px rgba(255, 255, 255, 0.78);
+}
+
+:root[data-ff-resolved-theme="light"] ::selection {
+  background: rgba(217, 79, 24, 0.2);
+  color: var(--cc-text);
+}
+
+.cc-appearance-dialog {
+  display: grid;
+  gap: 20px;
+  padding: 18px;
+}
+
+.cc-modal:has(.cc-appearance-dialog) > .cc-modal-header .cc-icon-button {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+}
+
+.cc-appearance-preview {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--cc-hairline);
+  border-radius: var(--cc-radius-popover);
+  background: var(--cc-subtle-fill);
+}
+
+.cc-appearance-preview-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--cc-accent-soft, rgba(255, 106, 44, 0.12));
+  color: var(--cc-accent, #ff6a2c);
+}
+
+.cc-appearance-preview > div:nth-child(2) {
+  min-width: 0;
+}
+
+.cc-appearance-preview strong,
+.cc-appearance-preview span {
+  display: block;
+}
+
+.cc-appearance-preview strong {
+  color: var(--cc-text, #f1f2f4);
+  font-size: max(1rem, 15px);
+  font-weight: 550;
+  letter-spacing: -0.015em;
+}
+
+.cc-appearance-preview span {
+  margin-top: 4px;
+  color: var(--cc-text-muted, #767a84);
+  font-size: max(0.81rem, 12px);
+}
+
+.cc-appearance-preview code {
+  min-width: 0;
+  overflow: hidden;
+  padding: 7px 9px;
+  border: 1px solid var(--cc-line, rgba(255, 255, 255, 0.075));
+  border-radius: 7px;
+  background: var(--cc-code-bg);
+  color: var(--cc-text-soft, #b2b5bd);
+  font-family: var(--cc-mono, ui-monospace, monospace);
+  font-size: max(0.74rem, 11px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-appearance-section {
+  display: grid;
+  gap: 8px;
+}
+
+.cc-appearance-section h3 {
+  margin: 0;
+  color: var(--cc-text-soft, #b2b5bd);
+  font-size: max(0.94rem, 14px);
+  font-weight: 550;
+}
+
+.cc-appearance-options {
+  display: grid;
+  gap: 8px;
+}
+
+.cc-appearance-options.is-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cc-appearance-options.is-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cc-appearance-options.is-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Six readable sizes, kept in two balanced rows even on a narrow display. */
+.cc-appearance-options[aria-labelledby="appearance-size-label"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cc-appearance-option {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 52px;
+  grid-template-columns: auto minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border: 1px solid var(--cc-line);
+  border-radius: var(--cc-radius-control);
+  background: var(--cc-subtle-fill);
+  color: var(--cc-text-muted, #767a84);
+  text-align: left;
+  transition: border-color 130ms ease, background-color 130ms ease, color 130ms ease, transform 130ms ease;
+}
+
+.cc-appearance-option:hover {
+  border-color: var(--cc-line-strong);
+  background: var(--cc-surface-2, #181a1f);
+  color: var(--cc-text-soft, #b2b5bd);
+}
+
+.cc-appearance-option:active {
+  transform: translateY(1px);
+}
+
+.cc-appearance-option.is-selected {
+  border-color: var(--cc-accent-line, rgba(255, 106, 44, 0.32));
+  background: var(--cc-accent-soft, rgba(255, 106, 44, 0.12));
+}
+
+.cc-appearance-sample {
+  display: grid;
+  min-width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid var(--cc-line, rgba(255, 255, 255, 0.075));
+  border-radius: 8px;
+  background: var(--cc-code-bg);
+  color: var(--cc-text-soft, #b2b5bd);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.cc-appearance-option-copy {
+  min-width: 0;
+}
+
+.cc-appearance-option-copy strong,
+.cc-appearance-option-copy small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-appearance-option-copy strong {
+  color: var(--cc-text-soft, #b2b5bd);
+  font-size: max(0.94rem, 14px);
+  font-weight: 620;
+}
+
+.cc-appearance-option-copy small {
+  margin-top: 3px;
+  display: -webkit-box;
+  color: var(--cc-text-faint, #565a64);
+  font-size: max(0.72rem, 11px);
+  line-height: 1.3;
+  overflow: hidden;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.cc-appearance-check {
+  color: transparent;
+}
+
+.cc-appearance-option.is-selected .cc-appearance-check {
+  color: var(--cc-accent, #ff6a2c);
+}
+
+.cc-appearance-options.is-4 .cc-appearance-option {
+  min-height: 44px;
+  grid-template-columns: minmax(0, 1fr) 16px;
+  padding-inline: 11px;
+}
+
+.cc-appearance-footer {
+  position: sticky;
+  z-index: 3;
+  bottom: -18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 -18px -18px;
+  padding: 11px 18px 18px;
+  border-top: 1px solid var(--cc-line);
+  background: var(--cc-control-bg, var(--cc-surface-1));
+}
+
+.cc-appearance-reset,
+.cc-appearance-done {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 15px;
+  border-radius: var(--cc-radius-control);
+  font-size: max(0.78rem, 12px);
+  font-weight: 600;
+}
+
+.cc-appearance-reset {
+  border: 1px solid var(--cc-line);
+  background: var(--cc-subtle-fill);
+  color: var(--cc-text-soft, #b2b5bd);
+}
+
+.cc-appearance-reset:hover:not(:disabled) {
+  border-color: var(--cc-line-strong);
+  background: var(--cc-surface-2, #181a1f);
+}
+
+.cc-appearance-done {
+  min-width: 88px;
+  border: 1px solid var(--cc-accent, #ff6a2c);
+  background: var(--cc-accent, #ff6a2c);
+  color: var(--cc-on-accent);
+}
+
+.cc-appearance-done:hover {
+  border-color: var(--cc-accent-hover, #ff7b45);
+  background: var(--cc-accent-hover, #ff7b45);
+}
+
+/* Compact affects the real workspace, while comfortable preserves the base design. */
+:root[data-ff-density="compact"] {
+  --cc-header-height: 56px;
+}
+
+:root[data-ff-density="compact"] .cc-composer textarea {
+  min-height: 70px;
+}
+
+:root[data-ff-density="compact"] .cc-transcript-inner {
+  padding-top: 18px;
+  padding-bottom: 24px;
+}
+
+:root[data-ff-density="compact"] .cc-message {
+  padding-block: 11px 15px;
+}
+
+:root[data-ff-density="compact"] .cc-message.is-user {
+  margin-block: 4px 8px;
+  padding: 10px 12px;
+}
+
+:root[data-ff-density="compact"] .cc-inspector-section {
+  padding: 10px 12px;
+}
+
+:root[data-ff-density="compact"] .cc-key-value {
+  min-height: 26px;
+  padding-block: 3px;
+}
+
+:root[data-ff-density="compact"] .cc-action-dock {
+  padding-top: 5px;
+  padding-bottom: calc(9px + env(safe-area-inset-bottom));
+}
+
+:root[data-ff-motion="reduce"] *,
+:root[data-ff-motion="reduce"] *::before,
+:root[data-ff-motion="reduce"] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ff-motion="system"] *,
+  :root[data-ff-motion="system"] *::before,
+  :root[data-ff-motion="system"] *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .cc-appearance-dialog {
+    gap: 16px;
+    padding: 14px;
+  }
+
+  .cc-appearance-preview {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .cc-appearance-preview code {
+    display: none;
+  }
+
+  .cc-appearance-options.is-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .cc-appearance-options.is-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .cc-appearance-options.is-4 {
+    gap: 6px;
+  }
+
+  .cc-appearance-options.is-4 .cc-appearance-option {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 8px;
+  }
+
+  .cc-appearance-options.is-4 .cc-appearance-check {
+    display: none;
+  }
+
+  .cc-appearance-option-copy small {
+    white-space: normal;
+  }
+}
+
+/* Theme adapters for legacy component rules that predate semantic tokens. */
+.cc-workspace-header {
+  background: var(--cc-glass);
+}
+
+.cc-modal-backdrop,
+.cc-palette-backdrop {
+  background: var(--cc-overlay);
+}
+
+.cc-modal,
+.cc-palette {
+  background: var(--cc-control-bg);
+}
+
+.cc-dialog-form input,
+.cc-dialog-form textarea,
+.cc-provider-logo,
+.cc-worktree-settings {
+  background: var(--cc-workspace);
+}
+
+.cc-code-block,
+.cc-diff-view pre,
+.cc-appearance-preview code {
+  background: var(--cc-code-bg);
+}
+
+/* Code typography stays independent from the product UI font. */
+.cc-code-block code,
+.cc-code-block pre,
+.cc-prose code,
+.cc-tool-detail code,
+.cc-tool-detail pre,
+.cc-diff-view pre,
+.cc-diff-view pre > span,
+.cc-path-value code,
+.cc-permission-scope,
+.cc-appearance-preview code {
+  font-family: var(--cc-mono);
+  font-size: var(--cc-code-font-size);
+}
+
+.cc-appearance-preview code i {
+  margin-left: 6px;
+  color: var(--cc-text-faint);
+  font: inherit;
+  font-size: 0.82em;
+  font-style: normal;
+}
+
+.cc-composer {
+  background: var(--cc-control-bg);
+}
+
+.cc-composer-action.is-send {
+  border-color: var(--cc-primary-bg);
+  background: var(--cc-primary-bg);
+  color: var(--cc-on-primary);
+  box-shadow: var(--cc-shadow-low);
+}
+
+.cc-composer-action.is-send:hover:not(:disabled) {
+  border-color: var(--cc-primary-hover);
+  background: var(--cc-primary-hover);
+}
+
+.cc-file-list button:hover,
+.cc-tool-call > summary:hover,
+.cc-thinking > summary:hover {
+  background: var(--cc-subtle-hover);
+}
+
+.cc-status-pill,
+.cc-dialog-note,
+.cc-inspector-empty,
+.cc-worktree-settings {
+  background: var(--cc-subtle-fill);
+}
+
+.cc-tool-detail,
+.cc-thinking > .cc-markdown,
+.cc-path-value {
+  background: var(--cc-subtle-fill);
+}
+
+.cc-role-pill.is-chief,
+.cc-header-delegate,
+.cc-delegation-banner strong {
+  color: var(--cc-accent-text);
+}
+
+.cc-role-pill.is-child {
+  color: var(--cc-blue-text);
+}
+
+.cc-connection-banner,
+.cc-dialog-note.is-warning,
+.cc-permission-copy > .cc-permission-scope {
+  color: var(--cc-amber-text);
+}
+
+.cc-connection-banner.is-offline,
+.cc-composer-action.is-stop,
+.cc-composer-action.is-stop:hover:not(:disabled),
+.cc-permission-actions button.is-danger,
+.cc-run-error span,
+.cc-inline-error strong,
+.cc-inline-error span,
+.cc-settings-danger strong,
+.cc-settings-danger span {
+  color: var(--cc-red-text);
+}
+
+.cc-diff-view pre > span,
+.cc-code-block code,
+.cc-path-value code,
+.cc-prose {
+  color: var(--cc-text-soft);
+}
+
+.cc-prose code,
+.cc-tool-detail code {
+  color: var(--cc-accent-text);
+}
+
+.cc-diff-view pre > span.is-meta {
+  color: var(--cc-text-muted);
+}
+
+.cc-diff-view pre > span.is-hunk {
+  color: var(--cc-blue-text);
+}
+
+.cc-diff-view pre > span.is-addition {
+  color: var(--cc-green-text);
+}
+
+.cc-diff-view pre > span.is-deletion,
+.cc-block-error {
+  color: var(--cc-red-text);
+}
+
+.cc-toast.is-success {
+  background: var(--cc-green-soft);
+  color: var(--cc-green-text);
+}
+
+.cc-toast.is-error {
+  background: var(--cc-red-soft);
+  color: var(--cc-red-text);
+}
+
+:root[data-ff-resolved-theme="light"] .cc-message.is-user {
+  background: var(--cc-surface-2);
+}
+
+:root[data-ff-resolved-theme="light"] .cc-permission-actions button.is-primary {
+  color: var(--cc-on-accent);
+}
+
+:root[data-ff-resolved-theme="light"] .cc-connection-banner.is-stream,
+:root[data-ff-resolved-theme="light"] .cc-environment-busy {
+  background: color-mix(in srgb, var(--cc-amber-soft) 58%, var(--cc-control-bg));
+}
+
+:root[data-ff-resolved-theme="light"] .cc-environment-busy-actions button,
+:root[data-ff-resolved-theme="light"] .cc-thread-actions-menu {
+  background: var(--cc-control-bg);
+}
+
+:root[data-ff-resolved-theme="light"] .cc-composer-dispatch-note,
+:root[data-ff-resolved-theme="light"] .cc-composer-queue-chip {
+  background: color-mix(in srgb, var(--cc-amber-soft) 72%, var(--cc-control-bg));
+  color: var(--cc-amber-text);
+}
+
+:root[data-ff-resolved-theme="light"] .cc-composer-dispatch-note.is-retry {
+  background: color-mix(in srgb, var(--cc-accent-soft) 68%, var(--cc-control-bg));
+  color: var(--cc-accent-text);
+}
+
+:root[data-ff-resolved-theme="light"] .cc-followup-lease-notice,
+:root[data-ff-resolved-theme="light"] .cc-followup-recovery {
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--cc-ink, #17191d) 7%, transparent);
+}
+
+:root[data-ff-resolved-theme="light"] .cc-followup-item.is-edit-locked {
+  background: color-mix(in srgb, var(--cc-amber-soft) 62%, var(--cc-control-bg));
+}
+
+:root[data-ff-resolved-theme="light"] .cc-followup-recovery textarea {
+  background: color-mix(in srgb, var(--cc-workspace) 92%, white);
+}
+
+:root[data-ff-resolved-theme="light"] button:disabled,
+:root[data-ff-resolved-theme="light"] .ff-select-trigger:disabled {
+  opacity: 0.62;
+}

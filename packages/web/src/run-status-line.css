@@ -1,0 +1,58 @@
+.ff-run-status {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--cc-line);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--cc-surface-1) 86%, transparent);
+  color: var(--cc-text-muted);
+  font-family: var(--cc-font);
+  font-size: .78rem;
+  line-height: 1.25;
+}
+.ff-run-status-main, .ff-run-status-children, .ff-run-status-children > button, .ff-run-status-count {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.ff-run-status-main { flex: 0 1 auto; gap: 7px; white-space: nowrap; }
+.ff-run-status-main > svg { flex: 0 0 auto; color: var(--cc-text-faint); }
+.ff-run-status-main > strong { overflow: hidden; text-overflow: ellipsis; color: var(--cc-text-soft); font-size: inherit; font-weight: 590; }
+.ff-run-status.is-error { border-color: color-mix(in srgb, var(--cc-red) 42%, var(--cc-line)); }
+.ff-run-status.is-error .ff-run-status-main > svg { color: var(--cc-red); }
+.ff-run-status.is-waiting_permission { border-color: color-mix(in srgb, var(--cc-amber) 36%, var(--cc-line)); }
+.ff-run-status.is-waiting_permission .ff-run-status-main > svg { color: var(--cc-amber); }
+.ff-run-status.is-offline .ff-run-status-main > svg { color: var(--cc-text-faint); }
+.ff-run-status-count { flex: 0 0 auto; gap: 4px; color: var(--cc-text-faint); font-size: .72rem; font-variant-numeric: tabular-nums; }
+.ff-run-status-partial { flex: 0 0 auto; color: var(--cc-text-faint); font-size: .68rem; }
+.ff-run-status-children { min-width: 0; flex: 1 1 auto; justify-content: flex-end; gap: 5px; overflow: hidden; }
+.ff-run-status-children > button {
+  max-width: 150px;
+  min-height: 26px;
+  gap: 5px;
+  padding: 0 7px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--cc-text-muted);
+  font: inherit;
+  font-size: .7rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.ff-run-status-children > button:hover { border-color: var(--cc-line); background: var(--cc-surface-hover); color: var(--cc-text); }
+.ff-run-status-children > button:focus-visible { outline: 2px solid var(--cc-accent); outline-offset: 2px; }
+.ff-run-status-children i { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: var(--cc-green); }
+.ff-run-status-children i.is-waiting_permission { background: var(--cc-amber); }
+.ff-run-status-children > span { flex: 0 0 auto; color: var(--cc-text-faint); font-size: .69rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+  .ff-run-status { align-items: flex-start; flex-wrap: wrap; }
+  .ff-run-status-main { max-width: 100%; }
+  .ff-run-status-children { width: 100%; justify-content: flex-start; }
+  .ff-run-status-children > button { min-height: 36px; }
+}
+@media (pointer: coarse) { .ff-run-status-children > button { min-height: 44px; } }
